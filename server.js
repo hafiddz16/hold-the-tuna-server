@@ -151,7 +151,7 @@ function createRoom(peer, isPublic, arena) {
     code,
     isPublic: !!isPublic,
     hostId: peer.id,
-    arena: ['backyard', 'pier', 'kitchen', 'rotate'].includes(arena) ? arena : 'backyard',
+    arena: ['backyard', 'pier', 'kitchen', 'circus', 'rotate'].includes(arena) ? arena : 'backyard',
     inMatch: false,
     slots: [null, null, null, null],
   };
@@ -234,7 +234,7 @@ function handleMessage(peer, msg) {
   if (t === 'set_arena') {
     if (peer.id !== room.hostId) return;
     const a = String(msg.arena || 'backyard');
-    if (['backyard', 'pier', 'kitchen', 'rotate'].includes(a)) {
+    if (['backyard', 'pier', 'kitchen', 'circus', 'rotate'].includes(a)) {
       room.arena = a;
       broadcastRoom(room, roomSummary(room));
     }
@@ -244,9 +244,9 @@ function handleMessage(peer, msg) {
   if (t === 'start_match') {
     if (peer.id !== room.hostId) return;
     room.inMatch = true;
-    const resolved = ['backyard', 'pier', 'kitchen'].includes(msg.arena)
+    const resolved = ['backyard', 'pier', 'kitchen', 'circus'].includes(msg.arena)
       ? msg.arena
-      : (room.arena === 'rotate' ? ['backyard', 'pier', 'kitchen'][Math.floor(Math.random() * 3)] : room.arena);
+      : (room.arena === 'rotate' ? ['backyard', 'pier', 'kitchen', 'circus'][Math.floor(Math.random() * 4)] : room.arena);
     broadcastRoom(room, { t: 'match_start', arena: resolved, room: roomSummary(room) });
     return;
   }
